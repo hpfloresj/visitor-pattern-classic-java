@@ -9,14 +9,14 @@ import org.example.element.SavingsAccount;
 public class FeeCalculatorVisitor implements AccountVisitor<Double> {
     @Override
     public Double visit(SavingsAccount account) {
-        double fee = account.getBalance() * 0.03;
+        double fee = account.getBalance() * 0.003;
         System.out.println("Savings account[" + account.getBalance() + "]");
         return fee;
     }
 
     @Override
     public Double visit(CheckingAccount account) {
-        double fee = account.getBalance() * 0.04;
+        double fee = account.getBalance() * 0.001;
         System.out.println("Checking account[" + account.getBalance() + "]");
         return fee;
     }

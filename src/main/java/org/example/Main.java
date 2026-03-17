@@ -9,18 +9,6 @@ import org.example.visitor.InterestVisitor;
 
 import java.util.List;
 
-/**
- * Ventajas:
- * - Permite agregar nuevas operaciones sin modificar las clases
- * - Mantiene Single Responsibility
- * - Evita clases con demasiados métodos
- * Desventajas:
- * - Si agregas un nuevo tipo de elemento, debes modificar todos los visitors.
- * Cuando usar:
- * 	- Una estructura estable de objetos
- * 	- Muchas operaciones diferentes
- * 	- Quieres evitar modificar las clases base constantemente
- */
 public class Main {
 
     public static void main(String[] args) {
