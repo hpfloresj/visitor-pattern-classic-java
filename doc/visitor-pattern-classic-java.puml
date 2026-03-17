@@ -1,0 +1,86 @@
+```plantuml
+@startuml
+' Estilos para mejorar la apariencia
+skinparam linetype ortho
+skinparam packageStyle rect
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam class {
+    ArrowColor #2688d4
+    BorderColor #2688d4
+    BackgroundColor #white
+}
+skinparam interface {
+    ArrowColor #2688d4
+    BorderColor #2688d4
+    BackgroundColor #white
+}
+
+' Título del diagrama
+title Diagrama de Clases - Patrón Visitor Clásico
+
+' Paquete para el núcleo
+package "Element" {
+    interface Account {
+        +accept(visitor: AccountVisitor<R>): R
+    }
+
+    class SavingsAccount {
+        -balance: double
+        +SavingsAccount(balance: double)
+        +getBalance(): double
+        +accept(visitor: AccountVisitor<R>): R
+    }
+
+    class CheckingAccount {
+        -balance: double
+        +CheckingAccount(balance: double)
+        +getBalance(): double
+        +accept(visitor: AccountVisitor<R>): R
+    }
+}
+
+' Paquete para el visitor
+package "Visitor" {
+    interface AccountVisitor<R> {
+        +visit(account: SavingsAccount): R
+        +visit(account: CheckingAccount): R
+    }
+
+    class FeeCalculatorVisitor {
+        +visit(account: SavingsAccount): Double
+        +visit(account: CheckingAccount): Double
+    }
+
+    class InterestVisitor {
+        +visit(account: SavingsAccount): Double
+        +visit(account: CheckingAccount): Double
+    }
+}
+
+' Paquete para el cliente
+package "Client" {
+    class Main {
+        +main(args: String[]): void
+    }
+}
+
+' Definición de relaciones
+Account <|.. SavingsAccount
+Account <|.. CheckingAccount
+AccountVisitor <|.. FeeCalculatorVisitor
+AccountVisitor <|.. InterestVisitor
+Account --> AccountVisitor : accepts
+FeeCalculatorVisitor ..> SavingsAccount  : visits
+FeeCalculatorVisitor ..> CheckingAccount : visits
+InterestVisitor      ..> SavingsAccount  : visits
+InterestVisitor      ..> CheckingAccount : visits
+Main ..> Account              : uses
+Main ..> SavingsAccount       : creates
+Main ..> CheckingAccount      : creates
+Main ..> FeeCalculatorVisitor : creates
+Main ..> InterestVisitor      : creates
+
+@enduml
+```
